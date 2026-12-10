@@ -240,7 +240,7 @@ def upload():
     file_id=str(uuid.uuid4()); stored=file_id+"."+original.rsplit(".",1)[1].lower(); path=UPLOAD_DIR/stored
     f.save(path); size=path.stat().st_size
     if size>MAX_UPLOAD: path.unlink(missing_ok=True); return jsonify(error=f"File is too large. Maximum size is {MAX_UPLOAD//(1024*1024)} MB."),413
-    query("INSERT INTO uploads(id,user_id,conversation_id,original_name,stored_name,mime_type,size_bytes) VALUES(%s,%s,%s,%s,%s,%s,%s)",(file_id,user_id(),cid,original,mime,size))
+    query("INSERT INTO uploads(id,user_id,conversation_id,original_name,stored_name,mime_type,size_bytes) VALUES(%s,%s,%s,%s,%s,%s,%s)",(file_id,user_id(),cid,original,stored,mime,size))
     return jsonify(id=file_id,original_name=original,mime_type=mime,size_bytes=size),201
 
 @app.get("/api/uploads/<file_id>/content")
